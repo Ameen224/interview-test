@@ -1,151 +1,110 @@
-# Cinematic Landing Page - React + TypeScript + Framer Motion
+# Cinematic Landing Page
 
-A luxurious, cinematic landing page with smooth animations, 3D cube transformations, and parallax effects.
+A modern, animated landing page with 3D fragrance bottle effects built with React, TypeScript, Vite, and Framer Motion.
 
-## 🎬 Features
+## Features
 
-- **Section 1 - Hero**: Geometric icon fade-in, headline with elegant timing, 3D cubes explosion animation with blur effects
-- **Section 2 - Innovation**: Centered text with 8 floating abstract images sliding in from different directions with parallax
-- **Section 3 - Finale**: Clean light beige section with smooth scroll transitions
-- **Framer Motion**: Professional animations with easeInOut timing (1.5s duration)
-- **Responsive Design**: Fully responsive with Tailwind CSS
-- **TypeScript**: Type-safe components
+- **Hero Section**: Animated logo icon with 6 squares and elegant heading that fades on scroll
+- **Section Two**: 6 fragrance bottles that fly from the icon position and land around centered text with 3D rotation effects
+- **Middle Section**: Clean beige section for additional content
+- **Smooth Animations**: Framer Motion powered animations with scroll-based triggers
+- **Responsive Design**: Fully responsive across mobile, tablet, and desktop
+- **TypeScript**: Type-safe code for better development experience
 
-## 🚀 Quick Start
+## Tech Stack
+
+- **React 18** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Fast build tool
+- **Framer Motion** - Animation library
+- **Tailwind CSS** - Utility-first CSS framework
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 16+ and npm
 
 ### Installation
 
+1. Clone the repository
+```bash
+git clone <your-repo-url>
+cd <project-folder>
+```
+
+2. Install dependencies
 ```bash
 npm install
 ```
 
-### Development
-
+3. Start development server
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+4. Open your browser to `http://localhost:5173`
 
-### Build
+## Project Structure
+
+```
+├── public/
+│   └── bottle1.jpg - bottle6.jpg    # Fragrance bottle images
+├── src/
+│   ├── App.tsx                      # Main app with all sections
+│   ├── App.css                      # App styles
+│   ├── index.css                    # Global styles with Tailwind
+│   └── main.tsx                     # Entry point
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+## Customization
+
+### Update Images
+
+Replace the bottle images in the `public/` folder:
+- `bottle1.jpg` through `bottle6.jpg` - Your fragrance bottle images
+
+### Modify Text Content
+
+Edit the text in `src/App.tsx`:
+- **HeroSection**: Main heading text
+- **SectionTwo**: "Where innovation meets precision" heading and paragraph
+- **MiddleSection**: Final section content
+
+### Adjust Animations
+
+Modify animation parameters in `src/App.tsx`:
+- `duration`: Animation speed
+- `delay`: Stagger timing between bottles
+- `ease`: Easing function for smoothness
+- Bottle positions: `startTop`, `startLeft`, `endTop`, `endLeft`
+
+## Build for Production
 
 ```bash
 npm run build
 ```
 
-### Preview Production Build
+The optimized build will be in the `dist/` folder.
 
-```bash
-npm run preview
-```
+## Deploy
 
-## 📁 Project Structure
+Deploy the `dist/` folder to any static hosting service:
+- Vercel
+- Netlify
+- GitHub Pages
+- AWS S3
+- Cloudflare Pages
 
-```
-src/
-├── components/
-│   ├── HeroSection.tsx       # Section 1: Icon + Headline + Cubes
-│   ├── FloatingCubes.tsx     # 3D Cube explosion animation
-│   ├── SectionTwo.tsx        # Section 2: Innovation with images
-│   ├── MiddleSection.tsx     # Section 3: Final section
-│   ├── Footer.tsx            # Footer component
-│   └── Layout.tsx            # Main layout wrapper
-├── hooks/
-│   ├── useInViewAnimation.ts # Intersection Observer hook
-│   └── useScrollBlur.ts      # Scroll-based blur effect
-├── App.tsx                   # Main app component
-├── main.tsx                  # Entry point
-├── index.css                 # Global styles
-└── App.css                   # App-specific styles
-
-public/
-├── cube1.png - cube6.png     # 3D cube images
-└── img1.png - img6.png       # Abstract artwork images
-```
-
-## 🎨 Color Palette
-
-- **Deep Brown**: `#3A1F16` (Hero & Section 2 background)
-- **Light Beige**: `#E7D0C0` (Section 3 background)
-- **Cream**: `#E8D5C4` (Icon color)
-- **White**: Text on dark backgrounds
-- **Gray**: `#D1D5DB` (Secondary text)
-
-## 🎭 Animation Details
-
-### Hero Section
-- Icon: Fade-in with scale (1.2s)
-- Headline: Fade-in with slide-up (1.5s, 0.5s delay)
-- Cubes: Scale explosion (1.5s, staggered 0.15s)
-- Scroll-based blur on headline
-- Cubes float upward and dissolve
-
-### Section Two
-- Title: Fade-in with slide-up (1.2s)
-- Images: Slide-in from edges (1.5s, staggered)
-- Continuous floating animation (3-4s loop)
-- Mouse parallax effect
-
-### Section Three
-- Fade-in with slide-up (1.5s)
-- Smooth scroll transition
-
-## 🛠️ Technologies
-
-- **React 18** - UI library
-- **TypeScript** - Type safety
-- **Vite** - Build tool
-- **Framer Motion** - Animation library
-- **Tailwind CSS** - Styling
-- **ESLint** - Code linting
-
-## 📦 Dependencies
-
-```json
-{
-  "react": "^18.3.1",
-  "react-dom": "^18.3.1",
-  "framer-motion": "^11.x",
-  "tailwindcss": "^3.x"
-}
-```
-
-## 🎯 Key Components
-
-### HeroSection
-Main hero with icon, headline, and floating cubes that respond to scroll.
-
-### FloatingCubes
-Reusable component for 3D cube animations with complex rotation transformations.
-
-### SectionTwo
-Innovation section with 8 abstract images featuring slide-in animations and parallax.
-
-### MiddleSection
-Clean finale section with smooth transitions.
-
-## 🎨 Customization
-
-### Change Colors
-Edit the color values in component files:
-- `bg-[#3A1F16]` - Deep brown
-- `bg-[#E7D0C0]` - Light beige
-
-### Adjust Animation Timing
-Modify `duration` and `delay` values in Framer Motion props:
-```tsx
-transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
-```
-
-### Update Images
-Replace images in the `public/` folder:
-- `cube1.png` to `cube6.png` - 3D cubes
-- `img1.png` to `img6.png` - Abstract artworks
-
-## 📝 License
+## License
 
 MIT
 
-## 🤝 Contributing
+## Author
 
-Feel free to submit issues and enhancement requests!
+Your Name
