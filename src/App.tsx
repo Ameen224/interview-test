@@ -78,113 +78,6 @@ function HeroSection({ scrollProgress }: { scrollProgress: number }) {
   );
 }
 
-// ============ FLOATING BOTTLES (Transform from icon to bottles) ============
-function FloatingBottles({ scrollProgress }: { scrollProgress: number }) {
-  useEffect(() => {
-    console.log("🍾 FloatingBottles component mounted!");
-  }, []);
-  
-  useEffect(() => {
-    console.log("🍾 Scroll progress:", (scrollProgress * 100).toFixed(0) + "%");
-  }, [scrollProgress]);
-
-  // Define 6 bottles matching the 6 icon squares
-  // Icon is at center of first viewport (50vh)
-  const bottles = [
-    { 
-      startX: 40, startY: 40, // Icon center
-      endX: 15, endY: 158, // SectionTwo top-left (100vh + 58vh)
-      image: "/bottle1.jpg",
-      rotation: -30
-    },
-    { 
-      startX: 30, startY: 30,
-      endX: 70, endY: 158,
-      image: "/bottle2.jpg",
-      rotation: 30
-    },
-    { 
-      startX: 30, startY: 30,
-      endX: 8, endY: 190, // SectionTwo middle-left
-      image: "/bottle3.jpg",
-      rotation: 20
-    },
-    { 
-      startX: 30, startY: 30,
-      endX: 75, endY: 190,
-      image: "/bottle4.jpg",
-      rotation: -20
-    },
-    { 
-      startX: 30, startY: 30,
-      endX: 18, endY: 225, // SectionTwo bottom-left
-      image: "/bottle5.jpg",
-      rotation: -45
-    },
-    { 
-      startX: 30, startY: 30,
-      endX: 78, endY: 225,
-      image: "/bottle6.jpg",
-      rotation: 45
-    },
-  ];
-
-  return (
-    <div className="fixed top-0 left-0 w-screen h-screen pointer-events-none z-[9999] border-4 border-yellow-400" style={{ minHeight: '300vh' }}>
-      <div className="absolute top-2 left-2 bg-yellow-300 text-black px-2 py-1 text-xs z-[10000]">
-        Scroll: {(scrollProgress * 100).toFixed(0)}% | Bottles: {bottles.length}
-      </div>
-      
-      {bottles.map((bottle, index) => {
-        // Start animation at 30% scroll, complete by 80%
-        const animProgress = Math.max(0, Math.min((scrollProgress - 0.3) / 0.5, 1));
-        
-        // Interpolate position
-        const currentX = bottle.startX + (bottle.endX - bottle.startX) * animProgress;
-        const currentY = bottle.startY + (bottle.endY - bottle.startY) * animProgress;
-        
-        // Size: ALWAYS 120px FOR DEBUG
-        const size = 120; // 30 + (160 - 30) * animProgress;
-        
-        // Opacity - ALWAYS VISIBLE FOR DEBUG
-        const opacity = 1;
-        
-        // Rotation
-        const rotateY = bottle.rotation * animProgress;
-        const rotateZ = 360 * animProgress;
-
-        console.log(`Bottle ${index + 1}: pos=${currentX.toFixed(0)}%,${currentY.toFixed(0)}vh, size=${size}px`);
-
-        return (
-          <div
-            key={index}
-            className="absolute border-4 border-green-500 bg-blue-500"
-            style={{
-              left: `${20 + index * 10}%`, // Spread them horizontally
-              top: `200px`, // Fixed position at top
-              width: `${size}px`,
-              height: `${size}px`,
-              opacity,
-              transform: `translate(-50%, 0)`,
-              zIndex: 10000,
-            }}
-          >
-            <div className="absolute top-0 left-0 bg-red-500 text-white text-sm px-2 py-1 z-[10001]">
-              B{index + 1}
-            </div>
-            <img
-              src={bottle.image}
-              alt={`Bottle ${index + 1}`}
-              className="w-full h-full object-contain"
-              onLoad={() => console.log(`✅ Bottle ${index + 1} loaded`)}
-              onError={() => console.error(`❌ Bottle ${index + 1} FAILED`)}
-            />
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 // ============ SECTION TWO ============
 function SectionTwo() {
@@ -194,10 +87,10 @@ function SectionTwo() {
   const bottles = [
     { startTop: "-100vh", startLeft: "50%", endTop: "10%", endLeft: "15%", image: "/bottle1.jpg" },
     { startTop: "-100vh", startLeft: "50%", endTop: "10%", endLeft: "65%", image: "/bottle2.jpg" },
-    { startTop: "-100vh", startLeft: "50%", endTop: "50%", endLeft: "5%", image: "/bottle3.jpg" },
-    { startTop: "-100vh", startLeft: "50%", endTop: "50%", endLeft: "75%", image: "/bottle4.jpg" },
-    { startTop: "-100vh", startLeft: "50%", endTop: "85%", endLeft: "15%", image: "/bottle5.jpg" },
-    { startTop: "-100vh", startLeft: "50%", endTop: "85%", endLeft: "65%", image: "/bottle6.jpg" },
+    { startTop: "-100vh", startLeft: "50%", endTop: "35%", endLeft: "5%", image: "/bottle3.jpg" },
+    { startTop: "-100vh", startLeft: "50%", endTop: "35%", endLeft: "75%", image: "/bottle4.jpg" },
+    { startTop: "-100vh", startLeft: "50%", endTop: "75%", endLeft: "15%", image: "/bottle5.jpg" },
+    { startTop: "-100vh", startLeft: "50%", endTop: "75%", endLeft: "65%", image: "/bottle6.jpg" },
   ];
 
   return (
